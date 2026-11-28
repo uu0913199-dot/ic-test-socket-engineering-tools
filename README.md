@@ -1,0 +1,46 @@
+# IC Test Socket Engineering Tools (`ic-test-socket-engineering-tools`)
+
+Practical, zero-dependency engineering utilities and structured reference checklists for hardware, test, and reliability engineers designing or sourcing custom IC test sockets and fixtures.
+
+Maintained by **Fast IC Socket** ([fasticsocket.com](https://fasticsocket.com)) — custom IC test sockets for programming, open/short checks, burn-in/HTOL, and high-voltage/high-current power testing.
+
+## Included Tools & Reference Files
+
+1. **[`socket_force_estimator.py`](socket_force_estimator.py)** — Python CLI & importable module to estimate total spring-probe actuation force (`gf`, `N`, `kgf`), lid actuation class, PCB backing-plate risk, and indicative housing material/method review notes (3D-printed body option vs. CNC PEEK/Torlon).
+   - Interactive web version: [Actuation Force & Construction Estimator](https://fasticsocket.com/specs#force-estimator)
+2. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+   - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
+3. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+   - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
+
+## Quick Start (Python 3.10+)
+
+No external packages required.
+
+```bash
+python3 socket_force_estimator.py --pins 256 --force-gf 35 --pitch-mm 0.5 --temp-c 125
+```
+
+Example JSON output for CI or spreadsheet integration:
+
+```bash
+python3 socket_force_estimator.py --pins 144 --force-gf 30 --pitch-mm 0.8 --temp-c 25 --json
+```
+
+Run unit tests:
+
+```bash
+pytest -q test_socket_force_estimator.py
+```
+
+## Engineering Notes
+
+- Total spring force scales linearly with active probe count (`total_gf = pins * force_per_pin_gf`). Above ~5 kgf (~49 N), evaluate lid deflection and test-PCB bowing carefully; above ~15 kgf (~147 N), rotary screw-down floating pressure plates and rigid bottom backing/stiffener plates are typically required to preserve corner contact on large packages.
+- All outputs are **indicative engineering review guidance** and must be verified against the specific package drawing, probe datasheet, PCB stack-up, and thermal profile.
+
+## Related Resources
+
+- [BGA & FCBGA Test Sockets](https://fasticsocket.com/packages/bga-test-sockets)
+- [Burn-In & HTOL Test Sockets](https://fasticsocket.com/products/burn-in-test-sockets)
+- [Second-Source Footprint Compatibility](https://fasticsocket.com/second-source)
+- [Engineering Specs & Materials Matrix](https://fasticsocket.com/specs)
