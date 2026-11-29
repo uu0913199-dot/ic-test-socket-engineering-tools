@@ -8,9 +8,11 @@ Maintained by **Fast IC Socket** ([fasticsocket.com](https://fasticsocket.com)) 
 
 1. **[`socket_force_estimator.py`](socket_force_estimator.py)** — Python CLI & importable module to estimate total spring-probe actuation force (`gf`, `N`, `kgf`), lid actuation class, PCB backing-plate risk, and indicative housing material/method review notes (3D-printed body option vs. CNC PEEK/Torlon).
    - Interactive web version: [Actuation Force & Construction Estimator](https://fasticsocket.com/specs#force-estimator)
-2. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+2. **[`pcb_keepout_rfq_builder.py`](pcb_keepout_rfq_builder.py)** — Python CLI & importable module to size preliminary PCB keep-out envelopes around BGA/QFN/WLCSP/TO-247/QFP packages, route to the matching fixture family (`CONTINUITY`, `BURN_IN`, `AI_OPEN_SHORT`, `POWER`), and generate a copy-ready RFQ brief + pre-filled URL.
+   - Interactive web version: [PCB Keep-Out & RFQ Checklist Builder](https://fasticsocket.com/specs#rfq-pack-builder)
+3. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
    - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
-3. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+4. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
    - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
 
 ## Quick Start (Python 3.10+)
@@ -19,18 +21,20 @@ No external packages required.
 
 ```bash
 python3 socket_force_estimator.py --pins 256 --force-gf 35 --pitch-mm 0.5 --temp-c 125
+python3 pcb_keepout_rfq_builder.py --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --env chamber
 ```
 
 Example JSON output for CI or spreadsheet integration:
 
 ```bash
 python3 socket_force_estimator.py --pins 144 --force-gf 30 --pitch-mm 0.8 --temp-c 25 --json
+python3 pcb_keepout_rfq_builder.py --package TO_POWER --pins 4 --body-x 16 --body-y 21 --pitch-mm 2.54 --env power --second-source --json
 ```
 
 Run unit tests:
 
 ```bash
-pytest -q test_socket_force_estimator.py
+pytest -q
 ```
 
 ## Engineering Notes
@@ -41,6 +45,11 @@ pytest -q test_socket_force_estimator.py
 ## Related Resources
 
 - [BGA & FCBGA Test Sockets](https://fasticsocket.com/packages/bga-test-sockets)
+- [TO-247 & Power Module Test Sockets](https://fasticsocket.com/packages/to-247-power-module-sockets)
 - [Burn-In & HTOL Test Sockets](https://fasticsocket.com/products/burn-in-test-sockets)
 - [Second-Source Footprint Compatibility](https://fasticsocket.com/second-source)
 - [Engineering Specs & Materials Matrix](https://fasticsocket.com/specs)
+- [Elastomer vs. Spring Probe (Pogo Pin) IC Test Sockets](https://fasticsocket.com/guides/spring-probe-vs-elastomer-ic-test-sockets)
+- [IC Programming Socket vs. Production Test Socket](https://fasticsocket.com/guides/ic-programming-socket-vs-production-test-socket)
+- [QFN Socket & Footprint Adapter Guide](https://fasticsocket.com/guides/qfn-socket-and-footprint-adapter-guide)
+- [Four-Wire Kelvin Measurement in IC & Power Test Sockets](https://fasticsocket.com/guides/kelvin-four-wire-measurement-ic-test-sockets)
