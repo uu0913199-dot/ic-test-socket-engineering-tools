@@ -8,11 +8,14 @@ Maintained by **Fast IC Socket** ([fasticsocket.com](https://fasticsocket.com)) 
 
 1. **[`socket_force_estimator.py`](socket_force_estimator.py)** — Python CLI & importable module to estimate total spring-probe actuation force (`gf`, `N`, `kgf`), lid actuation class, PCB backing-plate risk, and indicative housing material/method review notes (3D-printed body option vs. CNC PEEK/Torlon).
    - Interactive web version: [Actuation Force & Construction Estimator](https://fasticsocket.com/specs#force-estimator)
-2. **[`pcb_keepout_rfq_builder.py`](pcb_keepout_rfq_builder.py)** — Python CLI & importable module to size preliminary PCB keep-out envelopes around BGA/QFN/WLCSP/TO-247/QFP packages, route to the matching fixture family (`CONTINUITY`, `BURN_IN`, `AI_OPEN_SHORT`, `POWER`), and generate a copy-ready RFQ brief + pre-filled URL.
+2. **[`fcbga_warpage_stiffener_calculator.py`](fcbga_warpage_stiffener_calculator.py)** — Python CLI & importable module to budget FCBGA/LGA substrate coplanarity, elevated-temperature thermal warpage, FR4 test-board flexural bow (with vs. without an underside metal backing stiffener), and minimum recommended spring-probe working travel (`mm`).
+   - Interactive web version: [FCBGA / LGA Warpage, Probe Stroke & PCB Stiffener Checker](https://fasticsocket.com/specs#warpage-travel-calculator)
+   - Companion 54-package 3D STEP & 2D DXF library: [ic-test-socket-3d-step-library](https://github.com/fasticsocket/ic-test-socket-3d-step-library)
+3. **[`pcb_keepout_rfq_builder.py`](pcb_keepout_rfq_builder.py)** — Python CLI & importable module to size preliminary PCB keep-out envelopes around BGA/QFN/WLCSP/TO-247/QFP packages, route to the matching fixture family (`CONTINUITY`, `BURN_IN`, `AI_OPEN_SHORT`, `POWER`), and generate a copy-ready RFQ brief + pre-filled URL.
    - Interactive web version: [PCB Keep-Out & RFQ Checklist Builder](https://fasticsocket.com/specs#rfq-pack-builder)
-3. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+4. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
    - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
-4. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+5. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
    - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
 
 ## Quick Start (Python 3.10+)
@@ -22,6 +25,7 @@ No external packages required.
 ```bash
 python3 socket_force_estimator.py --pins 256 --force-gf 35 --pitch-mm 0.5 --temp-c 125
 python3 pcb_keepout_rfq_builder.py --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --env chamber
+python3 fcbga_warpage_stiffener_calculator.py --pins 1760 --body-mm 42.5 --pcb-mm 2.4 --force-gf 25 --temp-c 125
 ```
 
 Example JSON output for CI or spreadsheet integration:
