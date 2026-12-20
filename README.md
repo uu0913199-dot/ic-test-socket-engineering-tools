@@ -10,7 +10,7 @@ Maintained by **Fast IC Socket** ([fasticsocket.com](https://fasticsocket.com)) 
    - Interactive web version: [Actuation Force & Construction Estimator](https://fasticsocket.com/specs#force-estimator)
 2. **[`fcbga_warpage_stiffener_calculator.py`](fcbga_warpage_stiffener_calculator.py)** — Python CLI & importable module to budget FCBGA/LGA substrate coplanarity, elevated-temperature thermal warpage, FR4 test-board flexural bow (with vs. without an underside metal backing stiffener), and minimum recommended spring-probe working travel (`mm`).
    - Interactive web version: [FCBGA / LGA Warpage, Probe Stroke & PCB Stiffener Checker](https://fasticsocket.com/specs#warpage-travel-calculator)
-   - Companion 54-package 3D STEP & 2D DXF library: [ic-test-socket-3d-step-library](https://github.com/fasticsocket/ic-test-socket-3d-step-library)
+   - Companion 54-package 3D STEP & 2D DXF library: [ic-test-socket-3d-step-library](https://github.com/uu0913199-dot/ic-test-socket-3d-step-library)
 3. **[`pcb_keepout_rfq_builder.py`](pcb_keepout_rfq_builder.py)** — Python CLI & importable module to size preliminary PCB keep-out envelopes around BGA/QFN/WLCSP/TO-247/QFP packages, route to the matching fixture family (`CONTINUITY`, `BURN_IN`, `AI_OPEN_SHORT`, `POWER`), and generate a copy-ready RFQ brief + pre-filled URL.
    - Interactive web version: [PCB Keep-Out & RFQ Checklist Builder](https://fasticsocket.com/specs#rfq-pack-builder)
 4. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
