@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these IC test socket engineering CLI calculators, please cite them as below."
+title: "Fast IC Socket Engineering Tools: FCBGA Warpage, Actuation Force & PCB Keep-Out CLI"
+version: "1.2.0"
+date-released: "2026-12-20"
+license: "MIT"
+url: "https://fasticsocket.com/specs"
+repository-code: "https://github.com/uu0913199-dot/ic-test-socket-engineering-tools"
+authors:
+  - name: "Fast IC Socket Engineering"
+    website: "https://fasticsocket.com"
+    city: "Bao'an District, Shenzhen"
+    country: "CN"
+keywords:
+  - IC test socket
+  - FCBGA warpage
+  - FR4 stiffener
+  - spring probe actuation force
+  - PCB keep-out
