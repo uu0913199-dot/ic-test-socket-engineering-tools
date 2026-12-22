@@ -1,8 +1,24 @@
 # IC Test Socket Engineering Tools (`ic-test-socket-engineering-tools`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25455169.svg)](https://doi.org/10.5281/zenodo.25455169)
+
 Practical, zero-dependency engineering utilities and structured reference checklists for hardware, test, and reliability engineers designing or sourcing custom IC test sockets and fixtures.
 
 Maintained by **Fast IC Socket** ([fasticsocket.com](https://fasticsocket.com)) — custom IC test sockets for programming, open/short checks, burn-in/HTOL, and high-voltage/high-current power testing.
+
+## Install (`pip` / CLI)
+
+Requires Python 3.10+ (zero runtime dependencies):
+
+```bash
+pip install ic-test-socket-engineering-tools
+# Installed console commands:
+socket-force-estimator --pins 256 --force-gf 35 --pitch-mm 0.5 --temp-c 125
+fcbga-warpage-calc --pins 1760 --body-mm 42.5 --pcb-mm 2.4 --force-gf 25 --temp-c 125
+pcb-keepout-rfq --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --env chamber
+```
+
+Or run the standalone scripts directly from a checkout:
 
 ## Included Tools & Reference Files
 
