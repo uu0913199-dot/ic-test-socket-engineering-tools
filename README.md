@@ -17,6 +17,7 @@ socket-force-estimator --pins 256 --force-gf 35 --pitch-mm 0.5 --temp-c 125
 fcbga-warpage-calc --pins 1760 --body-mm 42.5 --pcb-mm 2.4 --force-gf 25 --temp-c 125
 pcb-keepout-rfq --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --env chamber
 soic-cavity-matcher --pins 8 --pitch-mm 1.27 --body-mm 5.3 --span-mm 8.0
+burnin-polymer-selector --temp-c 150 --pitch-mm 0.5 --pins 256 --hours 1000
 ```
 
 Or run the standalone scripts directly from a checkout:
@@ -30,11 +31,14 @@ Or run the standalone scripts directly from a checkout:
    - Companion 54-package 3D STEP & 2D DXF library (merged in `joanbono/awesome-kicad#71`): [ic-test-socket-3d-step-library](https://github.com/uu0913199-dot/ic-test-socket-3d-step-library)
 3. **[`pcb_keepout_rfq_builder.py`](pcb_keepout_rfq_builder.py)** — Python CLI & importable module to size preliminary PCB keep-out envelopes around BGA/QFN/WLCSP/TO-247/QFP packages, route to the matching fixture family (`CONTINUITY`, `BURN_IN`, `AI_OPEN_SHORT`, `POWER`), and generate a copy-ready RFQ brief + pre-filled URL.
    - Interactive web version: [PCB Keep-Out & RFQ Checklist Builder](https://fasticsocket.com/specs#rfq-pack-builder)
-4. **[`soic_cavity_matcher.py`](soic_cavity_matcher.py)** *(new in `v1.3.0`)* — Python CLI & importable module to distinguish `SOIC-N (150 mil)`, `SOIC-W / EIAJ (208 mil)`, `SOIC-WB (300 mil)`, `TSSOP (4.4 mm)`, `MSOP/SSOP (3.0 mm)`, and `QSOP` gull-wing cavities so sockets are never ordered by pin count alone.
+4. **[`soic_cavity_matcher.py`](soic_cavity_matcher.py)** *(added in `v1.3.0`)* — Python CLI & importable module to distinguish `SOIC-N (150 mil)`, `SOIC-W / EIAJ (208 mil)`, `SOIC-WB (300 mil)`, `TSSOP (4.4 mm)`, `MSOP/SSOP (3.0 mm)`, and `QSOP` gull-wing cavities so sockets are never ordered by pin count alone.
    - Reference hub & FAQs: [SOIC, SOP & TSSOP Test Sockets](https://fasticsocket.com/packages/soic-sop-tssop-test-sockets)
-5. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+5. **[`burnin_polymer_selector.py`](burnin_polymer_selector.py)** *(new in `v1.4.0`)* — Python CLI & importable module to pre-screen Burn-In / HTOL / HAST housing polymers (`PEEK 450G`, `Torlon 4203/5030 PAI`, `PEI / Ultem`, or room-temperature bench polymers), high-temperature BeCu spring metallurgy, BIB backing-plate thresholds, and a 6-item Burn-In RFQ checklist.
+   - Product hub & polymer guide: [Burn-In & HTOL Test Sockets](https://fasticsocket.com/products/burn-in-test-sockets) · [PEEK 450G vs. Torlon & Ultem Guide](https://fasticsocket.com/guides/htol-burn-in-socket-materials-peek-torlon)
+   - Companion KiCad 8/9/10 keep-out footprints (`.pretty` + 54 AP214 STEP, MIT): [kicad-ic-test-socket-footprints](https://github.com/uu0913199-dot/kicad-ic-test-socket-footprints)
+6. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
    - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
-6. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+7. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
    - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
 
 ## Quick Start (Python 3.10+)
