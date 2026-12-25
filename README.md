@@ -1,6 +1,6 @@
 # IC Test Socket Engineering Tools (`ic-test-socket-engineering-tools`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25455169.svg)](https://doi.org/10.5281/zenodo.25455169)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25623467.svg)](https://doi.org/10.5281/zenodo.25623467)
 
 Practical, zero-dependency engineering utilities and structured reference checklists for hardware, test, and reliability engineers designing or sourcing custom IC test sockets and fixtures.
 
@@ -19,6 +19,7 @@ pcb-keepout-rfq --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --e
 soic-cavity-matcher --pins 8 --pitch-mm 1.27 --body-mm 5.3 --span-mm 8.0
 burnin-polymer-selector --temp-c 150 --pitch-mm 0.5 --pins 256 --hours 1000
 kelvin-creepage-sizer --voltage-v 1200 --current-a 40 --pulse-a 120 --duty 0.1 --package TO-247-4L
+rf-socket-bandwidth-calc --freq-ghz 14 --pitch-mm 0.5 --z0-ohm 50
 ```
 
 Or run the standalone scripts directly from a checkout:
@@ -37,11 +38,13 @@ Or run the standalone scripts directly from a checkout:
 5. **[`burnin_polymer_selector.py`](burnin_polymer_selector.py)** *(added in `v1.4.0`)* — Python CLI & importable module to pre-screen Burn-In / HTOL / HAST housing polymers (`PEEK 450G`, `Torlon 4203/5030 PAI`, `PEI / Ultem`, or room-temperature bench polymers), high-temperature BeCu spring metallurgy, BIB backing-plate thresholds, and a 6-item Burn-In RFQ checklist.
    - Product hub & polymer guide: [Burn-In & HTOL Test Sockets](https://fasticsocket.com/products/burn-in-test-sockets) · [PEEK 450G vs. Torlon & Ultem Guide](https://fasticsocket.com/guides/htol-burn-in-socket-materials-peek-torlon)
    - Companion KiCad 8/9/10 keep-out footprints (`.pretty` + 54 AP214 STEP, MIT): [kicad-ic-test-socket-footprints](https://github.com/uu0913199-dot/kicad-ic-test-socket-footprints)
-6. **[`kelvin_creepage_sizer.py`](kelvin_creepage_sizer.py)** *(new in `v1.5.0`)* — Python CLI & importable module for SiC MOSFET, GaN HEMT, and IGBT power test sockets (`TO-247-4L`, `TO-247-3L`, `TOLL-8L`, `D2PAK-7L`, `DPAK-3L`, `LFPAK56`). Quantifies 2-wire vs. 4-wire Kelvin `RDS(on)` error, sizes parallel Te-Cu Force probes + isolated Kelvin-Source (`KS`) sense topology, estimates air-clearance & surface-creepage targets, and checks milled PEEK anti-creepage barrier depth alongside verified `catalog.json` PCB keep-outs.
+6. **[`kelvin_creepage_sizer.py`](kelvin_creepage_sizer.py)** *(added in `v1.5.0`)* — Python CLI & importable module for SiC MOSFET, GaN HEMT, and IGBT power test sockets (`TO-247-4L`, `TO-247-3L`, `TOLL-8L`, `D2PAK-7L`, `DPAK-3L`, `LFPAK56`). Quantifies 2-wire vs. 4-wire Kelvin `RDS(on)` error, sizes parallel Te-Cu Force probes + isolated Kelvin-Source (`KS`) sense topology, estimates air-clearance & surface-creepage targets, and checks milled PEEK anti-creepage barrier depth alongside verified `catalog.json` PCB keep-outs.
    - Product hub & interactive sizer: [High-Voltage & High-Current Kelvin Power Sockets](https://fasticsocket.com/products/high-voltage-high-current-test-sockets) · [Kelvin & RF Power Calculator](https://fasticsocket.com/specs#rf-power-calculator)
-7. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+7. **[`rf_socket_bandwidth_calc.py`](rf_socket_bandwidth_calc.py)** *(new in `v1.6.0`)* — Python CLI & importable module for RF, 5G FR1/FR2, Wi-Fi 7, radar IF/mmWave, and high-speed PCIe / 112G PAM4 SerDes IC test sockets. Uses 2-port complex ABCD-to-S parameter conversion to estimate contact self-inductance `L` (`nH`), shunt capacitance `C` (`pF`), insertion loss `|S21|` (`dB`), return loss `|S11|` (`dB`), `-1 dB` / `-3 dB` bandwidths (`GHz`), and `λ/4` self-resonance across standard spring probes, short-barrel RF probes, conductive elastomer interposers, and 50-Ω coaxial GSG probe blocks.
+   - Interactive web sizer & RF SiP hub: [RF Bandwidth & Contact Inductance Calculator](https://fasticsocket.com/specs#rf-power-calculator) · [SiP & RF Module Test Sockets](https://fasticsocket.com/packages/sip-mcm-module-test-sockets)
+8. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
    - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
-8. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+9. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
    - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
 
 ## Quick Start (Python 3.10+)

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ic-test-socket-engineering-tools"
-version = "1.5.0"
-description = "Zero-dependency IC test socket calculators for spring-probe actuation force, FCBGA/LGA warpage & stiffeners, SOIC/TSSOP cavity matching, Burn-In/HTOL polymer selection, 4-wire Kelvin power & creepage sizing, and PCB keep-out RFQ checklists."
+version = "1.6.0"
+description = "Zero-dependency IC test socket calculators for spring-probe actuation force, FCBGA/LGA warpage & stiffeners, SOIC/TSSOP cavity matching, Burn-In/HTOL polymer selection, 4-wire Kelvin power & creepage sizing, RF/SerDes contact bandwidth, and PCB keep-out RFQ checklists."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -21,6 +21,8 @@ keywords = [
   "burn-in",
   "pogo-pin",
   "warpage",
+  "rf-bandwidth",
+  "serdes",
   "hardware-engineering",
 ]
 classifiers = [
@@ -43,7 +45,7 @@ classifiers = [
 Homepage = "https://fasticsocket.com/specs"
 "3D CAD Library" = "https://fasticsocket.com/footprints"
 Repository = "https://github.com/uu0913199-dot/ic-test-socket-engineering-tools"
-"CAD Dataset (Zenodo DOI)" = "https://doi.org/10.5281/zenodo.25455169"
+"CAD Dataset (Zenodo DOI)" = "https://doi.org/10.5281/zenodo.25623467"
 "Companion STEP/DXF Repo" = "https://github.com/uu0913199-dot/ic-test-socket-3d-step-library"
 "KiCad Footprints (MIT)" = "https://github.com/uu0913199-dot/kicad-ic-test-socket-footprints"
 
@@ -54,6 +56,7 @@ pcb-keepout-rfq = "pcb_keepout_rfq_builder:main"
 soic-cavity-matcher = "soic_cavity_matcher:main"
 burnin-polymer-selector = "burnin_polymer_selector:main"
 kelvin-creepage-sizer = "kelvin_creepage_sizer:main"
+rf-socket-bandwidth-calc = "rf_socket_bandwidth_calc:main"
 
 [tool.setuptools]
 py-modules = [
@@ -63,6 +66,7 @@ py-modules = [
   "soic_cavity_matcher",
   "burnin_polymer_selector",
   "kelvin_creepage_sizer",
+  "rf_socket_bandwidth_calc",
 ]
 
 [tool.setuptools.data-files]
