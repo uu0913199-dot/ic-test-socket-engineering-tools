@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these IC test socket engineering CLI calculators, please cite them as below."
-title: "Fast IC Socket Engineering Tools: FCBGA Warpage, Actuation Force & PCB Keep-Out CLI"
-version: "1.2.0"
-date-released: "2026-12-20"
+title: "Fast IC Socket Engineering Tools: FCBGA Warpage, Actuation Force, Burn-In Polymer, 4-Wire Kelvin Creepage & PCB Keep-Out CLI"
+version: "1.5.0"
+date-released: "2026-12-25"
 license: "MIT"
 url: "https://fasticsocket.com/specs"
 repository-code: "https://github.com/uu0913199-dot/ic-test-socket-engineering-tools"

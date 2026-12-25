@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ic-test-socket-engineering-tools"
-version = "1.4.0"
-description = "Zero-dependency IC test socket calculators for spring-probe actuation force, FCBGA/LGA warpage & stiffeners, SOIC/TSSOP cavity matching, Burn-In/HTOL polymer selection, and PCB keep-out RFQ checklists."
+version = "1.5.0"
+description = "Zero-dependency IC test socket calculators for spring-probe actuation force, FCBGA/LGA warpage & stiffeners, SOIC/TSSOP cavity matching, Burn-In/HTOL polymer selection, 4-wire Kelvin power & creepage sizing, and PCB keep-out RFQ checklists."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -53,6 +53,7 @@ fcbga-warpage-calc = "fcbga_warpage_stiffener_calculator:main"
 pcb-keepout-rfq = "pcb_keepout_rfq_builder:main"
 soic-cavity-matcher = "soic_cavity_matcher:main"
 burnin-polymer-selector = "burnin_polymer_selector:main"
+kelvin-creepage-sizer = "kelvin_creepage_sizer:main"
 
 [tool.setuptools]
 py-modules = [
@@ -61,6 +62,7 @@ py-modules = [
   "pcb_keepout_rfq_builder",
   "soic_cavity_matcher",
   "burnin_polymer_selector",
+  "kelvin_creepage_sizer",
 ]
 
 [tool.setuptools.data-files]

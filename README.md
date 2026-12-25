@@ -18,6 +18,7 @@ fcbga-warpage-calc --pins 1760 --body-mm 42.5 --pcb-mm 2.4 --force-gf 25 --temp-
 pcb-keepout-rfq --package QFN --pins 64 --body-x 9 --body-y 9 --pitch-mm 0.5 --env chamber
 soic-cavity-matcher --pins 8 --pitch-mm 1.27 --body-mm 5.3 --span-mm 8.0
 burnin-polymer-selector --temp-c 150 --pitch-mm 0.5 --pins 256 --hours 1000
+kelvin-creepage-sizer --voltage-v 1200 --current-a 40 --pulse-a 120 --duty 0.1 --package TO-247-4L
 ```
 
 Or run the standalone scripts directly from a checkout:
@@ -33,12 +34,14 @@ Or run the standalone scripts directly from a checkout:
    - Interactive web version: [PCB Keep-Out & RFQ Checklist Builder](https://fasticsocket.com/specs#rfq-pack-builder)
 4. **[`soic_cavity_matcher.py`](soic_cavity_matcher.py)** *(added in `v1.3.0`)* — Python CLI & importable module to distinguish `SOIC-N (150 mil)`, `SOIC-W / EIAJ (208 mil)`, `SOIC-WB (300 mil)`, `TSSOP (4.4 mm)`, `MSOP/SSOP (3.0 mm)`, and `QSOP` gull-wing cavities so sockets are never ordered by pin count alone.
    - Reference hub & FAQs: [SOIC, SOP & TSSOP Test Sockets](https://fasticsocket.com/packages/soic-sop-tssop-test-sockets)
-5. **[`burnin_polymer_selector.py`](burnin_polymer_selector.py)** *(new in `v1.4.0`)* — Python CLI & importable module to pre-screen Burn-In / HTOL / HAST housing polymers (`PEEK 450G`, `Torlon 4203/5030 PAI`, `PEI / Ultem`, or room-temperature bench polymers), high-temperature BeCu spring metallurgy, BIB backing-plate thresholds, and a 6-item Burn-In RFQ checklist.
+5. **[`burnin_polymer_selector.py`](burnin_polymer_selector.py)** *(added in `v1.4.0`)* — Python CLI & importable module to pre-screen Burn-In / HTOL / HAST housing polymers (`PEEK 450G`, `Torlon 4203/5030 PAI`, `PEI / Ultem`, or room-temperature bench polymers), high-temperature BeCu spring metallurgy, BIB backing-plate thresholds, and a 6-item Burn-In RFQ checklist.
    - Product hub & polymer guide: [Burn-In & HTOL Test Sockets](https://fasticsocket.com/products/burn-in-test-sockets) · [PEEK 450G vs. Torlon & Ultem Guide](https://fasticsocket.com/guides/htol-burn-in-socket-materials-peek-torlon)
    - Companion KiCad 8/9/10 keep-out footprints (`.pretty` + 54 AP214 STEP, MIT): [kicad-ic-test-socket-footprints](https://github.com/uu0913199-dot/kicad-ic-test-socket-footprints)
-6. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
+6. **[`kelvin_creepage_sizer.py`](kelvin_creepage_sizer.py)** *(new in `v1.5.0`)* — Python CLI & importable module for SiC MOSFET, GaN HEMT, and IGBT power test sockets (`TO-247-4L`, `TO-247-3L`, `TOLL-8L`, `D2PAK-7L`, `DPAK-3L`, `LFPAK56`). Quantifies 2-wire vs. 4-wire Kelvin `RDS(on)` error, sizes parallel Te-Cu Force probes + isolated Kelvin-Source (`KS`) sense topology, estimates air-clearance & surface-creepage targets, and checks milled PEEK anti-creepage barrier depth alongside verified `catalog.json` PCB keep-outs.
+   - Product hub & interactive sizer: [High-Voltage & High-Current Kelvin Power Sockets](https://fasticsocket.com/products/high-voltage-high-current-test-sockets) · [Kelvin & RF Power Calculator](https://fasticsocket.com/specs#rf-power-calculator)
+7. **[`rfq_input_checklist.csv`](rfq_input_checklist.csv)** — Structured RFQ input matrix covering BGA/FCBGA, QFN/DFN, WLCSP, Burn-In/HTOL, and TO-247/Power Kelvin sockets.
    - Plain-text copyable RFQ template: [Test Socket RFQ Checklist](https://fasticsocket.com/guides/test-socket-rfq-checklist#rfq-template)
-7. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
+8. **[`probe_tip_selection_matrix.csv`](probe_tip_selection_matrix.csv)** — Reference mapping from IC terminal geometry (solder balls, flat ENIG pads, gull-wing leads, Kelvin tabs) to spring-probe tip shapes (crown, cup, chisel, flat, Kelvin).
    - Engineering guide with BGA contact example: [Spring Probe Contact Selection Guide](https://fasticsocket.com/guides/pogo-pin-contact-selection-guide)
 
 ## Quick Start (Python 3.10+)
