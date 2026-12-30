@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ic-test-socket-engineering-tools"
-version = "1.6.0"
-description = "Zero-dependency IC test socket calculators for spring-probe actuation force, FCBGA/LGA warpage & stiffeners, SOIC/TSSOP cavity matching, Burn-In/HTOL polymer selection, 4-wire Kelvin power & creepage sizing, RF/SerDes contact bandwidth, and PCB keep-out RFQ checklists."
+version = "1.7.0"
+description = "Nine zero-dependency IC test socket engineering CLIs for spring-probe clamp force, FCBGA warpage, SUS304 backing-stiffener bow, multi-site HTOL burn-in board (BIB) layout, SOIC/TSSOP cavity matching, Burn-In polymers, 4-wire Kelvin creepage, RF/SerDes bandwidth, and PCB keep-out RFQ checklists."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -16,6 +16,9 @@ keywords = [
   "semiconductor",
   "pcb-design",
   "fcbga",
+  "bga-stiffener",
+  "htol",
+  "burn-in-board",
   "qfn",
   "kelvin",
   "burn-in",
@@ -44,6 +47,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://fasticsocket.com/specs"
 "3D CAD Library" = "https://fasticsocket.com/footprints"
+"Reference Cases" = "https://fasticsocket.com/cases"
 Repository = "https://github.com/uu0913199-dot/ic-test-socket-engineering-tools"
 "CAD Dataset (Zenodo DOI)" = "https://doi.org/10.5281/zenodo.25623467"
 "Companion STEP/DXF Repo" = "https://github.com/uu0913199-dot/ic-test-socket-3d-step-library"
@@ -57,6 +61,8 @@ soic-cavity-matcher = "soic_cavity_matcher:main"
 burnin-polymer-selector = "burnin_polymer_selector:main"
 kelvin-creepage-sizer = "kelvin_creepage_sizer:main"
 rf-socket-bandwidth-calc = "rf_socket_bandwidth_calc:main"
+bga-stiffener-bow-calc = "bga_stiffener_bow_calc:main"
+htol-bib-array-planner = "htol_bib_array_planner:main"
 
 [tool.setuptools]
 py-modules = [
@@ -67,6 +73,8 @@ py-modules = [
   "burnin_polymer_selector",
   "kelvin_creepage_sizer",
   "rf_socket_bandwidth_calc",
+  "bga_stiffener_bow_calc",
+  "htol_bib_array_planner",
 ]
 
 [tool.setuptools.data-files]

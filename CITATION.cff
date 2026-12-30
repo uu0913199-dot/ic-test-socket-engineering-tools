@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these IC test socket engineering CLI calculators, please cite them as below."
-title: "Fast IC Socket Engineering Tools: FCBGA Warpage, Actuation Force, Burn-In Polymer, 4-Wire Kelvin Creepage, RF Socket Bandwidth & PCB Keep-Out CLI"
-version: "1.6.0"
-date-released: "2026-12-25"
+title: "Fast IC Socket Engineering Tools: BGA Stiffener Bow, Multi-Site HTOL BIB Array, FCBGA Warpage, Actuation Force, Burn-In Polymer, 4-Wire Kelvin Creepage, RF Bandwidth & PCB Keep-Out CLIs"
+version: "1.7.0"
+date-released: "2026-12-30"
 license: "MIT"
 url: "https://fasticsocket.com/specs"
 repository-code: "https://github.com/uu0913199-dot/ic-test-socket-engineering-tools"
@@ -13,7 +13,8 @@ authors:
     country: "CN"
 keywords:
   - IC test socket
+  - BGA backing stiffener
+  - HTOL burn-in board
   - FCBGA warpage
-  - FR4 stiffener
   - spring probe actuation force
   - PCB keep-out
